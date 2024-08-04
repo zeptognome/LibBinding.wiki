@@ -2,7 +2,7 @@
 As `bindType` as returned by `C_Item.GetIteminfo` is not necessarily cached, performance sensitive authors can supply
 LibBinding with a value to be used in calculations. Otherwise, the library will request it requiring a async callback.
 
-Localization
+## Localization
 `GetItemBinding` returns an Enum for your localization needs. 
 ```lua
 --@enum BindingType
