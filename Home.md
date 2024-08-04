@@ -11,10 +11,12 @@ local libBinding = LibStub:GetLibrary("LibBinding")
 ```
 
 ## Function Types
-* Simple boolean
-* Compound boolean
-* Single value
+* [Simple Boolean](https://github.com/zeptognome/LibBinding/wiki/Simple-Boolean)
+* [Compound Boolean](https://github.com/zeptognome/LibBinding/wiki/Compound-Boolean)
+* [Single value](https://github.com/zeptognome/LibBinding/wiki/Single-value)
 
+## Advanced Usage
+* [Advanced Usage Notes](https://github.com/zeptognome/LibBinding/wiki/Advanced-usage)
 
 ## FAQ
 
