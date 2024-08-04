@@ -1,0 +1,51 @@
+## Performance
+As `bindType` as returned by `C_Item.GetIteminfo` is not necessarily cached, performance sensitive authors can supply
+LibBinding with a value to be used in calculations. Otherwise, the library will request it requiring a async callback.
+
+Localization
+`GetItemBinding` returns an Enum for your localization needs. 
+```lua
+--@enum BindingType
+LibBinding.BindingType = {
+  NONE = 0,
+  ACCOUNT = 1,
+  SOULBOUND = 2,
+  QUEST = 3,
+  BOE = 4,
+  BOU = 5,
+  WUE = 6,
+  NOBANK= 98,
+  UNKNOWN = 99
+}
+```
+
+Free free to use the Enum, the supplied string Enum, 
+```lua
+---@enum BindingString
+LibBinding.BindingString = {
+ [LibBinding.BindingType.NONE] = "None",
+ [LibBinding.BindingType.ACCOUNT] = "Warbound",
+ [LibBinding.BindingType.SOULBOUND] = "Soulbound",
+ [LibBinding.BindingType.QUEST] = "Quest",
+ [LibBinding.BindingType.BOE] = "BoE",
+ [LibBinding.BindingType.BOU] = "BoU",
+ [LibBinding.BindingType.WUE] = "WuE",
+ [LibBinding.BindingType.NOBANK] = "NoBank",
+ [LibBinding.BindingType.UNKNOWN] = "Unknown",
+}
+```
+or your own map to Blizzard's localized globals as appropriate
+```lua
+---@enum BindingString
+LibBinding.BindingString = {
+ [LibBinding.BindingType.NONE] = "None",
+ [LibBinding.BindingType.ACCOUNT] = ITEM_ACCOUNTBOUND,
+ [LibBinding.BindingType.SOULBOUND] = ITEM_SOULBOUND,
+ [LibBinding.BindingType.QUEST] = ITEM_BIND_QUEST,
+ [LibBinding.BindingType.BOE] = ITEM_BIND_ON_EQUIP,
+ [LibBinding.BindingType.BOU] = ITEM_BIND_ON_USE ,
+ [LibBinding.BindingType.WUE] = ITEM_ACCOUNTBOUND_UNTIL_EQUIP,
+ [LibBinding.BindingType.NOBANK] = "NoBank",
+ [LibBinding.BindingType.UNKNOWN] = "Unknown",
+}
+```
