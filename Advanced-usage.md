@@ -1,6 +1,6 @@
 ## Performance
 As `bindType` as returned by `C_Item.GetIteminfo` is not necessarily cached, performance sensitive authors can supply
-LibBinding with a value to be used in calculations. Otherwise, the library will request it requiring a async callback.
+LibBinding with a value to be used in calculations. Otherwise, the library will request it requiring a async callback it is not already cached.
 
 ## Localization
 `GetItemBinding` returns an Enum for your localization needs. 
@@ -8,14 +8,15 @@ LibBinding with a value to be used in calculations. Otherwise, the library will 
 --@enum BindingType
 LibBinding.BindingType = {
   NONE = 0,
-  ACCOUNT = 1,
-  SOULBOUND = 2,
-  QUEST = 3,
-  BOE = 4,
-  BOU = 5,
-  WUE = 6,
-  NOBANK= 98,
-  UNKNOWN = 99
+  SOULBOUND = 1,
+  BOE = 2,
+  BOU = 3,
+  QUEST = 4,
+  NOBANK = 5,
+  UNKNOWN = 6,
+  ACCOUNT = 7,
+  BNET = 8,
+  WUE = 9,
 }
 ```
 
@@ -36,16 +37,17 @@ LibBinding.BindingString = {
 ```
 or your own map to Blizzard's localized globals as appropriate
 ```lua
----@enum BindingString
-LibBinding.BindingString = {
- [LibBinding.BindingType.NONE] = "None",
- [LibBinding.BindingType.ACCOUNT] = ITEM_ACCOUNTBOUND,
- [LibBinding.BindingType.SOULBOUND] = ITEM_SOULBOUND,
- [LibBinding.BindingType.QUEST] = ITEM_BIND_QUEST,
- [LibBinding.BindingType.BOE] = ITEM_BIND_ON_EQUIP,
- [LibBinding.BindingType.BOU] = ITEM_BIND_ON_USE ,
- [LibBinding.BindingType.WUE] = ITEM_ACCOUNTBOUND_UNTIL_EQUIP,
- [LibBinding.BindingType.NOBANK] = "NoBank",
- [LibBinding.BindingType.UNKNOWN] = "Unknown",
+---@enum GlobalString
+LibBinding.GlobalString = {
+  [LibBinding.BindingType.NONE] = "",
+  [LibBinding.BindingType.SOULBOUND] = ITEM_SOULBOUND,
+  [LibBinding.BindingType.BOE] = ITEM_BIND_ON_EQUIP,
+  [LibBinding.BindingType.BOU] = ITEM_BIND_ON_USE,
+  [LibBinding.BindingType.QUEST] = ITEM_BIND_QUEST,
+  [LibBinding.BindingType.NOBANK] = ERROR_CAPS,
+  [LibBinding.BindingType.UNKNOWN] = ERROR_CAPS,
+  [LibBinding.BindingType.ACCOUNT] = ITEM_ACCOUNTBOUND,
+  [LibBinding.BindingType.BNET] = ITEM_BNETACCOUNTBOUND,
+  [LibBinding.BindingType.WUE] = ITEM_ACCOUNTBOUND_UNTIL_EQUIP,
 }
 ```
