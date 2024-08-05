@@ -1,6 +1,6 @@
 ## Performance
 As `bindType` as returned by `C_Item.GetIteminfo` is not necessarily cached, performance sensitive authors can supply
-LibBinding with a value to be used in calculations. Otherwise, the library will request it requiring a async callback it is not already cached.
+LibBinding with a value to be used in calculations. Otherwise, the library will request it requiring a async callback if is not already cached.
 
 ## Localization
 `GetItemBinding` returns an Enum for your localization needs. 
